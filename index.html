@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>24hr Clock</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#2B0F06">
+<link rel="apple-touch-icon" href="icon.png">
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    background: #2B0F06;
+    background: -webkit-radial-gradient(circle, #3A1709 0%, #1B0A04 100%);
+    background: radial-gradient(circle, #3A1709 0%, #1B0A04 100%);
+    overflow: hidden;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  .wrap {
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-box-orient: vertical;
+    -webkit-flex-direction: column;
+    flex-direction: column;
+    -webkit-box-align: center;
+    -webkit-align-items: center;
+    align-items: center;
+    -webkit-box-pack: center;
+    -webkit-justify-content: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  }
+  #time {
+    font-size: 22vw;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    color: #FFF1C9;
+    text-shadow: 0 0 40px rgba(255, 197, 61, 0.35);
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+  }
+  #seconds {
+    font-size: 6vw;
+    color: #FFC53D;
+    margin-top: 1vh;
+    letter-spacing: 0.3em;
+  }
+  #date {
+    font-size: 5vw;
+    color: #FF8A4C;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    margin-top: 2vh;
+    font-weight: 600;
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div id="time">--:--</div>
+    <div id="seconds">--</div>
+    <div id="date">-</div>
+  </div>
+  <script>
+    var days = ["SUNDAY","MONDAY","TUESDAY","WEDNESDAY","THURSDAY","FRIDAY","SATURDAY"];
+    var months = ["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"];
+    function pad(n) { return (n < 10 ? "0" : "") + n; }
+    function tick() {
+      var now = new Date();
+      var h = pad(now.getHours());
+      var m = pad(now.getMinutes());
+      var s = pad(now.getSeconds());
+      document.getElementById("time").textContent = h + ":" + m;
+      document.getElementById("seconds").textContent = s;
+      document.getElementById("date").textContent = days[now.getDay()] + " " + months[now.getMonth()] + " " + now.getDate();
+    }
+    tick();
+    setInterval(tick, 1000);
+  </script>
+</body>
+</html>
